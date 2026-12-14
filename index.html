@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Öğrenci Girişi</title>
+<meta name="claude:search" content="Öğrenci numarası ve şifre ile giriş yapılan, ardından 2026 dönem notlarını tablo olarak gösteren bir demo sayfa. Mavi başlıklı, Bootstrap tarzı bir öğrenci bilgi sistemi görünümündedir.">
+<meta id="vp" name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#8fd6ee; --bg2:#5b9ad6; --panel:#f8f9fa; --blue:#007bff; --text:#212529;
+  --line:#dee2e6; --stripe:#e9e9ea; --head:#ffffff; --input:#ffffff;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13px;line-height:1.45;color:var(--text);
+  background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed;padding:20px 12px}
+.card{max-width:1100px;margin:0 auto;background:var(--panel);border:2px solid var(--blue);border-radius:6px;overflow:hidden}
+.card-h{background:var(--blue);color:#fff;padding:14px 14px;font-size:14px}
+.card-b{padding:24px 28px 28px}
+#login{max-width:340px}
+#login .card-b{padding:28px 28px 32px}
+label{display:block;margin:0 0 6px;font-weight:500}
+input{width:100%;padding:8px 12px;font:inherit;color:var(--text);background:var(--input);border:1px solid #ced4da;border-radius:4px;margin-bottom:16px}
+input:focus{outline:none;border-color:#80bdff;box-shadow:0 0 0 3px rgba(0,123,255,.25)}
+button{width:100%;padding:9px 12px;font:inherit;color:#fff;background:var(--blue);border:1px solid var(--blue);border-radius:4px;cursor:pointer}
+button:hover{background:#0069d9}
+button:focus-visible{outline:3px solid rgba(0,123,255,.4);outline-offset:2px}
+#err{display:none;margin-bottom:16px;padding:10px 12px;border-radius:4px;color:#721c24;background:#f8d7da;border:1px solid #f5c6cb;font-size:15px}
+.wrap{overflow-x:auto}
+.who{margin:0 0 24px}
+.who strong{display:block;font-size:17px;font-weight:500}
+.who span{display:block;margin-top:2px}
+.card.top{background:var(--blue);color:#fff;padding:16px 18px}
+.card.top .who{margin:0}
+#result .card+.card{margin-top:14px}
+table{width:100%;min-width:720px;border-collapse:collapse;color:var(--text)}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border:1px solid var(--line)}
+thead th{background:var(--head);vertical-align:middle;font-weight:500;border-bottom:2px solid var(--line)}
+th.c,td.c{text-align:center;vertical-align:middle}
+tbody tr:nth-of-type(odd){background:var(--stripe)}
+tbody td{vertical-align:middle}
+body.desk{font-size:15px;padding:12px 8px}
+body.desk table{min-width:0}
+body.desk .card-b{padding:30px 34px 34px}
+#result{display:none}
+@media (prefers-reduced-motion:no-preference){ button{transition:background .15s} }
+@media (max-width:600px){ .card-b{padding:20px 14px} #login .card-b{padding:22px 18px 26px} }
+</style>
+</head>
+<body>
+
+<div class="card" id="login">
+  <div class="card-h">Öğrenci Girişi</div>
+  <div class="card-b">
+    <div id="err" role="alert">No veya şifre hatalı. Tekrar dene.</div>
+    <label for="no">No</label>
+    <input id="no" type="text" inputmode="numeric" autocomplete="username">
+    <label for="pw">Şifre</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button id="go" type="button">Giriş yap</button>
+  </div>
+</div>
+
+<div id="result">
+<div class="card top"><div class="who"><strong>Furkan KURT</strong><span>No: 22010100412</span></div></div>
+<div class="card">
+  <div class="card-h">2026</div>
+  <div class="card-b">
+    <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Etkinlik</th><th>Öğretim üyesi</th><th>Hakedişi</th><th>Notu</th>
+          <th class="c">Mazeret notu</th><th>Büt.</th><th>Durumu</th><th class="c">Devam durumu</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+var DATA = [
+  ["SINIF 3","Dr. Öğr. Üyesi HATİCE HANCI KARA","1",""],
+  ["SINIF 3/DÖNEM III KURULLAR (%60)","","1",""],
+  ["SINIF 3/DÖNEM III KURULLAR (%60)/ENDOKRİN SİSTEM- ÜROGENİTAL SİSTEM","","1",""],
+  ["SINIF 3/DÖNEM III KURULLAR (%60)/ENFEKSİYON HASTALIKLARI, SOLUNUM VE DOLAŞIM SİSTEM","","1","55,00"],
+  ["SINIF 3/DÖNEM III KURULLAR (%60)/GASTROİNTESTİNAL SİSTEM","","1",""],
+  ["SINIF 3/DÖNEM III KURULLAR (%60)/HALK SAĞLIĞI","","1",""],
+  ["SINIF 3/DÖNEM III KURULLAR (%60)/NEOPLAZİ VE HEMATOPOETİK SİSTEM HASTALIKLARI","","1","53,00"],
+  ["SINIF 3/DÖNEM III KURULLAR (%60)/NÖROLOJİK BİLİMLER VE İSKELET – KAS SİSTEMİ","","1",""],
+  ["SINIF 3/YILSONU SINAVI (%40)/FİNAL","","1",""]
+];
+var tb = document.getElementById("rows");
+DATA.forEach(function(r,i){
+  var tr = document.createElement("tr");
+  var cells = [String(i+1), r[0], r[1], r[2], r[3], "", "", "", ""];
+  cells.forEach(function(t,j){
+    var td = document.createElement("td");
+    if(j===5||j===8) td.className="c";
+    td.textContent = t;
+    tr.appendChild(td);
+  });
+  tb.appendChild(tr);
+});
+
+var NO = "22010100412", PW = "2828Fk.0";
+function tryLogin(){
+  var ok = document.getElementById("no").value.trim()===NO && document.getElementById("pw").value===PW;
+  if(ok){
+    document.getElementById("login").style.display="none";
+    document.getElementById("result").style.display="block";
+    document.body.classList.add("desk");
+    document.getElementById("vp").setAttribute("content","width=980, viewport-fit=cover");
+    window.scrollTo(0,0);
+  } else {
+    document.getElementById("err").style.display="block";
+  }
+}
+document.getElementById("go").addEventListener("click", tryLogin);
+["no","pw"].forEach(function(id){
+  document.getElementById(id).addEventListener("keydown", function(e){ if(e.key==="Enter") tryLogin(); });
+});
+</script>
+</body>
+</html>
