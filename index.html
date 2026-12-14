@@ -113,6 +113,35 @@ body.planner{padding:0;background:radial-gradient(ellipse at 55% 115%,#bee4f4,tr
 #calendar th:last-child{width:10%}
 .schedule td{text-align:center;padding:1em}
 .schedule p{padding:2em;margin:0}
+
+#home nav button{background:linear-gradient(#fff,#e2eef6);color:#364753;border:1px solid #7498ae;border-bottom:0;border-radius:4px 4px 0 0;padding:5px 12px}
+#home nav button:hover{background:#fff8d7}
+#notice{margin:15px 5px;padding:16px;background:#fbe1e3;color:#842029;border:1px solid #e69ca2;border-left:5px solid #bd2435;border-radius:4px;font-size:15px}
+#notice strong{display:block;margin-bottom:4px}
+#home #dismiss{float:right;background:transparent;color:#842029;border:0;font:24px/1 Arial;padding:0 6px}
+body.catalog{background:white;padding:0}
+#offeredView{font:11px/1.4 Tahoma,Arial,sans-serif;color:#333;padding:3px 8px 12px}
+#offeredView header{display:flex;align-items:center;justify-content:space-between;color:white;background:linear-gradient(#7ba9bd,#14557e 48%,#003561 52%,#377ca3);border:1px solid #518eac;padding:3px 7px;margin:0 -5px 8px}
+#offeredView button{font:inherit;width:auto;color:#333;border:1px solid #aaa;background:linear-gradient(white,#e1e1e1);border-radius:2px;padding:3px 15px}
+#offeredView button:hover{background:#e0f2ff}
+#offeredView #offeredBack{background:none;color:white;border:0;padding:1px 5px}
+#offeredView fieldset{margin:4px 0;padding:12px;border:1px solid #91a0ae;border-radius:5px;background:#f3f3f3;min-width:0}
+#offeredView legend{padding:3px 8px;color:white;border-radius:4px;background:linear-gradient(#255486,#143d64)}
+#offerForm{display:grid;grid-template-columns:35% 21%;gap:3px 4%;align-items:center}
+#offerForm label{display:grid;grid-template-columns:32% 68%;margin:0;align-items:center;font-weight:400}
+#offerForm label:nth-child(even){grid-template-columns:38% 62%}
+#offerForm label:nth-child(n+5){grid-column:1}
+#offerForm button{grid-column:1;justify-self:start;margin-left:32%;min-width:98px}
+#offeredView select{background:white;color:#333;font:inherit;height:22px;border:1px solid #bbb;border-radius:2px}
+.courseGrid{border:1px solid #bbb;overflow:auto;background:white}
+.courseGrid table{table-layout:fixed;width:100%;min-width:890px}
+.courseGrid th{padding:7px 5px;background:linear-gradient(#fafafa,#e7e7e7);font-weight:400;border:1px solid #d3d3d3}
+.courseGrid tr:last-child th{padding:4px}
+.courseGrid input{margin:0;padding:2px 4px;height:21px;border-radius:1px;background:white}
+.courseGrid td{background:white;vertical-align:top;height:47vw;padding:9px}
+.courseBar{background:linear-gradient(#fafafa,#e4e4e4);padding:5px 8px;border:1px solid #ccc;display:flex;align-items:center;gap:8px}
+.courseBar small{margin-left:auto;font-size:inherit}
+#offeredView .pager{background:#fff;border:1px solid #bbb;padding:2px 7px}
 </style>
 </head>
 <body>
@@ -139,14 +168,15 @@ body.planner{padding:0;background:radial-gradient(ellipse at 55% 115%,#bee4f4,tr
 <button type="button" id="weekly">Haftalık Ders Programı</button>
 <button type="button" id="exams">Sınav Programı</button>
 <button type="button" id="grades">Not Görüntüleme</button>
-<button type="button" disabled>Başarı Durum Belgesi (Transkript)</button>
-<button type="button" disabled>Sunulan Dersler</button>
-<button type="button" disabled>Kayıt Yenileme (Ders Seçme) İşlemleri</button>
-<button type="button" disabled>Öğrenci Devam Durumu</button></div>
+<button type="button" id="transcript">Başarı Durum Belgesi (Transkript)</button>
+<button type="button" id="offered">Sunulan Dersler</button>
+<button type="button" id="renewal">Kayıt Yenileme (Ders Seçme) İşlemleri</button>
+<button type="button" id="attendance">Öğrenci Devam Durumu</button></div>
 <div hidden id="empty">Sonuç bulunamadı.</div></details>
 </aside>
 <main>
-<nav aria-label="Masaüstü"><span><b>⌂</b>Ana Sayfa</span><span><b>?</b>Yardım</span><span><b>✉</b>Mesaj Kutusu (0)</span></nav>
+<nav aria-label="Masaüstü"><span><b>⌂</b>Ana Sayfa</span><button id="help"><b>?</b>Yardım</button><button id="messages"><b>✉</b>Mesaj Kutusu (0)</button></nav>
+<div id="notice" hidden role="alert"><button id="dismiss" aria-label="Uyarıyı kapat">×</button><strong id="service"></strong>Bu hizmet şu anda mevcut değil. Lütfen daha sonra tekrar deneyiniz.</div>
 <div class="widgets"><section><h2>Duyurular</h2></section><section><h2>Sınav Programı</h2><p>Mevcut sınav yok.</p></section></div>
 </main></div></div>
 <main id="calendarView" class="schedule" hidden>
@@ -168,6 +198,15 @@ body.planner{padding:0;background:radial-gradient(ellipse at 55% 115%,#bee4f4,tr
  <div class="list"><table aria-label="Haftalık ders programı"><thead><tr><th scope="col">Gün</th><th scope="col">Saat</th><th scope="col">Ders</th><th scope="col">Öğretim üyesi</th><th scope="col">Derslik</th></tr></thead>
  <tbody aria-live="polite"><tr id="weeklyEmpty" hidden><td colspan="5">Seçilen kriterlere uygun kayıt bulunamadı.</td></tr></tbody></table></div></section></main>
 <main id="examsView" class="schedule" hidden><section class="card"><div class="card-h">Sınav programı<button type="button" class="back" id="examsBack">← Ana Sayfa</button></div><p>Mevcut sınav yok.</p></section></main>
+<main id="offeredView" hidden>
+<header><span>Sunulan Dersler</span><button id="offeredBack">← Ana Sayfa</button></header>
+<fieldset><legend>Listeleme Kriterleri</legend><form id="offerForm"><label>Üst Birim:<select><option>TIP FAKÜLTESİ</option><option></option></select></label><label>Yıl:<select><option>2026-2027</option><option>2025-2026</option><option>2024-2025</option></select></label><label>Birim:<select><option>TIP FAKÜLTESİ</option><option></option></select></label><label>Dönem:<select><option>Güz</option><option>Bahar</option><option>Yaz</option></select></label><label>Alt Birim:<select><option></option><option>Tıp</option></select></label><label>Program:<select><option>Lisans</option><option></option></select></label><button type="submit">Listele</button></form></fieldset>
+<fieldset><legend>Sunulan Dersler</legend>
+<div class="courseBar">Dersleri süzmek için sütunların altındaki alanları kullanabilirsiniz.<small id="offerStatus" role="status"></small></div>
+<div class="courseGrid"><table aria-label="Sunulan Dersler"><thead><tr><th scope="col" style="width:11%">Üst Birim</th><th scope="col" style="width:11%">Birim</th><th scope="col" style="width:11%">Alt Birim</th><th scope="col" style="width:11%">Program</th><th scope="col" style="width:11%">Ders Kodu</th><th scope="col" style="width:5%">Grup No</th><th scope="col" style="width:5%">Lab No</th><th scope="col" style="width:20%">Ders Adı</th><th scope="col" style="width:15%">Müfredat</th></tr><tr><th><input type="search" aria-label="Üst Birim filtresi"></th><th><input type="search" aria-label="Birim filtresi"></th><th><input type="search" aria-label="Alt Birim filtresi"></th><th><input type="search" aria-label="Program filtresi"></th><th><input type="search" aria-label="Ders Kodu filtresi"></th><th><input type="search" aria-label="Grup No filtresi"></th><th><input type="search" aria-label="Lab No filtresi"></th><th><input type="search" aria-label="Ders Adı filtresi"></th><th><input type="search" aria-label="Müfredat filtresi"></th></tr></thead>
+<tbody><tr><td colspan="9" id="offerEmpty">Kayıt Bulunamadı</td></tr></tbody></table></div>
+<div class="courseBar"><span class="pager">1</span> Satır sayısı <select aria-label="Satır sayısı"><option>100</option><option>50</option><option>25</option></select><small>1 / 1 sayfa · 0 kayıt</small></div>
+</fieldset></main>
 <div id="result">
 <div class="card top"><div class="who"><strong>Furkan KURT</strong><span>No: 22010100412</span></div><button id="return">← Ana Sayfa</button></div>
 <div id="cards"></div>
@@ -323,8 +362,31 @@ var NO = "22010100412", PW = "2828Fk.0";
 const byId=id=>document.getElementById(id);
 const initialViewport=byId("vp").content;
 let signedIn=false;
-const schedules=["calendar","weekly","exams"];
+const schedules=["calendar","weekly","exams","offered"];
+const unavailable={transcript:"Başarı Durum Belgesi (Transkript)",renewal:"Kayıt Yenileme (Ders Seçme) İşlemleri",attendance:"Öğrenci Devam Durumu",help:"Yardım",messages:"Mesaj Kutusu"};
+function closeNotice(){byId("notice").hidden=true}
+for(const [key,label] of Object.entries(unavailable)){
+  byId(key).onclick=()=>{
+    byId("service").textContent=label;
+    byId("notice").hidden=false;
+    byId("notice").scrollIntoView({block:"nearest"});
+  };
+}
+byId("dismiss").onclick=closeNotice;
+window.addEventListener("keydown",e=>{if(e.key==="Escape")closeNotice()});
+byId("offerForm").onsubmit=e=>{
+  e.preventDefault();
+  const fields=e.currentTarget.querySelectorAll("select");
+  byId("offerStatus").textContent=fields[1].value+" / "+fields[3].value+" · 0 kayıt";
+};
+byId("offerForm").onchange=()=>byId("offerStatus").textContent="";
+byId("offeredView").oninput=()=>{
+  const filtered=Array.from(byId("offeredView").querySelectorAll("input")).some(item=>item.value.trim());
+  byId("offerEmpty").textContent=filtered?"Filtreye uygun kayıt bulunamadı.":"Kayıt Bulunamadı";
+};
 function show(page){
+  closeNotice();
+  document.body.classList.toggle("catalog",page==="offered");
   const planner=schedules.includes(page);
   schedules.forEach(key=>byId(key+"View").hidden=page!==key);
   document.body.classList.toggle("planner",planner);
