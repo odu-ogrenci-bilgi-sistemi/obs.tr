@@ -59,6 +59,39 @@ body.desk .card-b{padding:30px 34px 34px}
 #result{display:none}
 @media (prefers-reduced-motion:no-preference){ button{transition:background .15s} }
 @media (max-width:600px){ .card-b{padding:20px 14px} #login .card-b{padding:22px 18px 26px} }
+
+body.portal{background:linear-gradient(#204b76,#648eb7 74px,#e5ebf2 225px,#f3f5f8);padding:14px}
+#home{font:12px/1.4 Tahoma,Arial,sans-serif;color:#364753;min-height:calc(100vh - 28px)}
+#home button,#return{font:inherit;width:auto}
+#home header{display:flex;justify-content:flex-end;align-items:center;height:48px;gap:14px;color:white;padding:0 10px;border-top:1px solid #acc4db;background:linear-gradient(#537da6,#335e88)}
+#home header button,#home details summary{border:1px solid #a9bac7;border-radius:2px;color:#354858;background:linear-gradient(white,#eaf1f5);padding:3px 10px;cursor:pointer}
+#home header button:hover,#home summary:hover{background:#fff8d7}
+.shell{display:grid;grid-template-columns:228px 1fr;min-height:calc(100vh - 76px);border:1px solid #abbaca;background:#f0f4f8;padding:12px;box-shadow:inset 0 2px white;border-radius:3px}
+.shell aside{background:#fcfced;border-right:2px ridge #e5e7ca;padding:12px 10px}
+.shell label{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+#filter{min-width:0;margin:0;border-radius:2px;padding:3px 6px;font:inherit}
+#home summary{list-style:none}
+#home summary:after{content:'▸';float:right}
+#home details[open] summary:after{content:'▾'}
+#tree{padding:4px 0 3px 6px;border-left:1px dotted #b4c2ca;margin-left:6px}
+#tree button{display:flex;align-items:flex-start;text-align:left;width:100%;gap:6px;border:1px solid transparent;background:transparent;color:#434b51;padding:4px 3px;border-radius:2px}
+#tree button[hidden]{display:none}
+#tree button:before,.widgets h2:before{content:'';flex:none;width:13px;height:12px;margin-top:1px;border:1px solid #7da2b8;border-top:3px solid #6a9aba;border-radius:2px;background:repeating-linear-gradient(90deg,transparent 0 4px,#a6bfca 4px 5px),repeating-linear-gradient(#fff 0 3px,#aac2cb 3px 4px)}
+#tree button:disabled{cursor:default;opacity:1}
+#tree #grades{color:#164b74;background:#e3f1fc;border-color:#adcde3}
+#tree #grades:hover{background:#ffeeb9;border-color:#e9be66}
+.shell main{min-width:0;padding:6px;background:white}
+.shell nav{display:flex;align-items:end;gap:3px;padding:5px 5px 0;background:linear-gradient(#97c8e6,#599aca);border-radius:4px 4px 0 0}
+.shell nav span{background:linear-gradient(#fff,#e2eef6);padding:5px 12px;border:1px solid #7498ae;border-bottom:none;border-radius:4px 4px 0 0}
+.shell nav span:first-child{background:white;box-shadow:inset 0 2px #e7ab51;font-weight:bold}
+.shell nav b{color:#ad6e22;margin-right:6px;font-size:14px}
+.widgets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 4px}
+.widgets section{height:255px;border-bottom:1px solid #e1e8ed}
+.widgets h2{display:flex;gap:7px;font-size:12px;background:linear-gradient(#fafcfd,#dfebf4);border:1px solid #dfe9f0;border-radius:4px 4px 0 0;padding:5px 8px;margin:0;font-weight:500}
+.widgets p{margin:0;padding:4px;border-bottom:1px solid #dbe2e7}
+#result .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#return{border:1px solid white;background:transparent;padding:7px 14px}
+#return:hover{background:#0664c6}
 </style>
 </head>
 <body>
@@ -75,8 +108,28 @@ body.desk .card-b{padding:30px 34px 34px}
   </div>
 </div>
 
+<div id="home" hidden>
+<header><span>Türkçe (Türkiye)</span><button id="exit">Çıkış</button></header>
+<div class="shell">
+<aside>
+<label>Arama <input type="search" id="filter" autocomplete="off"></label>
+<details open id="menu"><summary>İşlemler</summary>
+<div id="tree"><button type="button" disabled>Akademik Takvim</button>
+<button type="button" disabled>Haftalık Ders Programı</button>
+<button type="button" disabled>Sınav Programı</button>
+<button type="button" id="grades">Not Görüntüleme</button>
+<button type="button" disabled>Başarı Durum Belgesi (Transkript)</button>
+<button type="button" disabled>Sunulan Dersler</button>
+<button type="button" disabled>Kayıt Yenileme (Ders Seçme) İşlemleri</button>
+<button type="button" disabled>Öğrenci Devam Durumu</button></div>
+<div hidden id="empty">Sonuç bulunamadı.</div></details>
+</aside>
+<main>
+<nav aria-label="Masaüstü"><span><b>⌂</b>Ana Sayfa</span><span><b>?</b>Yardım</span><span><b>✉</b>Mesaj Kutusu (0)</span></nav>
+<div class="widgets"><section><h2>Duyurular</h2></section><section><h2>Sınav Programı</h2><p>Sınavınız yok.</p></section></div>
+</main></div></div>
 <div id="result">
-<div class="card top"><div class="who"><strong>Furkan KURT</strong><span>No: 22010100412</span></div></div>
+<div class="card top"><div class="who"><strong>Furkan KURT</strong><span>No: 22010100412</span></div><button id="return">← Ana Sayfa</button></div>
 <div id="cards"></div>
 </div>
 
@@ -227,14 +280,63 @@ COURSES.forEach(function(c){
 });
 
 var NO = "22010100412", PW = "2828Fk.0";
+const byId=id=>document.getElementById(id);
+const initialViewport=byId("vp").content;
+let signedIn=false;
+function show(page){
+  const home=page==="home", grades=page==="grades";
+  byId("login").style.display=home||grades?"none":"block";
+  byId("home").hidden=!home;
+  byId("result").style.display=grades?"block":"none";
+  document.body.classList.toggle("portal",home);
+  document.body.classList.toggle("desk",grades);
+  byId("vp").content=home||grades?"width=980, viewport-fit=cover":initialViewport;
+  document.title=home?"Ana Sayfa":grades?"Not Görüntüleme":"Öğrenci Girişi";
+  window.scrollTo(0,0);
+}
+function navigate(page){
+  if(!signedIn)return;
+  try{ history.pushState({page},""); }catch(e){}
+  show(page);
+}
+function logout(){
+  signedIn=false;
+  byId("no").value="";
+  byId("pw").value="";
+  show("login");
+}
+window.addEventListener("popstate",event=>{
+  const page=event.state && event.state.page;
+  if(signedIn && (page==="home"||page==="grades"))show(page);
+  else logout();
+});
+byId("grades").onclick=()=>navigate("grades");
+byId("return").onclick=()=>{
+  if(history.state && history.state.page==="grades")history.back();
+  else show("home");
+};
+byId("exit").onclick=logout;
+byId("cards").addEventListener("click",e=>{if(e.target.closest('a[href="#"]'))e.preventDefault()});
+function filterMenu(){
+  const query=byId("filter").value.trim().toLocaleLowerCase("tr");
+  byId("menu").open=true;
+  let count=0;
+  for(const item of byId("tree").children){
+    item.hidden=!item.textContent.toLocaleLowerCase("tr").includes(query);
+    if(!item.hidden)count++;
+  }
+  byId("empty").hidden=count>0;
+}
+byId("filter").oninput=filterMenu;
 function tryLogin(){
   var ok = document.getElementById("no").value.trim()===NO && document.getElementById("pw").value===PW;
   if(ok){
-    document.getElementById("login").style.display="none";
-    document.getElementById("result").style.display="block";
-    document.body.classList.add("desk");
-    document.getElementById("vp").setAttribute("content","width=980, viewport-fit=cover");
-    window.scrollTo(0,0);
+    signedIn=true;
+    byId("pw").value="";
+    byId("err").style.display="none";
+    byId("filter").value="";
+    filterMenu();
+    navigate("home");
   } else {
     document.getElementById("err").style.display="block";
   }
