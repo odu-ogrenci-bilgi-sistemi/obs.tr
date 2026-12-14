@@ -78,8 +78,8 @@ body.portal{background:linear-gradient(#204b76,#648eb7 74px,#e5ebf2 225px,#f3f5f
 #tree button[hidden]{display:none}
 #tree button:before,.widgets h2:before{content:'';flex:none;width:13px;height:12px;margin-top:1px;border:1px solid #7da2b8;border-top:3px solid #6a9aba;border-radius:2px;background:repeating-linear-gradient(90deg,transparent 0 4px,#a6bfca 4px 5px),repeating-linear-gradient(#fff 0 3px,#aac2cb 3px 4px)}
 #tree button:disabled{cursor:default;opacity:1}
-#tree #grades{color:#164b74;background:#e3f1fc;border-color:#adcde3}
-#tree #grades:hover{background:#ffeeb9;border-color:#e9be66}
+#tree button:enabled{color:#164b74;background:#e3f1fc;border-color:#adcde3}
+#tree button:enabled:hover{background:#ffeeb9;border-color:#e9be66}
 .shell main{min-width:0;padding:6px;background:white}
 .shell nav{display:flex;align-items:end;gap:3px;padding:5px 5px 0;background:linear-gradient(#97c8e6,#599aca);border-radius:4px 4px 0 0}
 .shell nav span{background:linear-gradient(#fff,#e2eef6);padding:5px 12px;border:1px solid #7498ae;border-bottom:none;border-radius:4px 4px 0 0}
@@ -92,6 +92,27 @@ body.portal{background:linear-gradient(#204b76,#648eb7 74px,#e5ebf2 225px,#f3f5f
 #result .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 #return{border:1px solid white;background:transparent;padding:7px 14px}
 #return:hover{background:#0664c6}
+
+body.planner{padding:0;background:radial-gradient(ellipse at 55% 115%,#bee4f4,transparent 62%),linear-gradient(155deg,#80dfda,#7cd6e7 40%,#63afe2 74%,#99d2f1) fixed}
+.schedule{width:94%;max-width:1440px;margin:auto;border-radius:16px;background:#fff;padding:10px 1% 14px;font-size:clamp(13px,1.16vw,17px)}
+.schedule .card{max-width:none;border:1px solid #7aabcc;border-radius:4px}
+.schedule .card+.card{margin-top:1vw}
+.schedule .card-h{font-size:inherit;padding:.8em;display:flex;align-items:center;justify-content:space-between}
+.schedule .back{width:auto;background:transparent;border:0;padding:0 .3em;color:white}
+.schedule .back:hover{text-decoration:underline}
+.criteria{display:grid;grid-template-columns:1fr 1fr;gap:1.45em 6%;padding:1.8em 4.5% 3em 2.2%}
+.criteria label{margin:0;min-width:0}
+.criteria select{display:block;font:inherit;font-weight:400;width:100%;padding:0 .85em;height:2.75em;background:white;color:#444;border:1px solid #ced4da;border-radius:4px}
+.schedule footer{padding:1em 2.2%;background:#eff0f2;border-top:1px solid #ddd}
+.schedule footer button{width:9em;padding:.55em}
+.schedule .list{padding:2.6em 2.2% 3.2em}
+.schedule table{min-width:0;table-layout:fixed}
+.schedule th{background:#f8f9fa;padding:.5em;text-align:left}
+.schedule th:last-child{text-align:center}
+#calendar th:first-child{width:50%}
+#calendar th:last-child{width:10%}
+.schedule td{text-align:center;padding:1em}
+.schedule p{padding:2em;margin:0}
 </style>
 </head>
 <body>
@@ -114,9 +135,9 @@ body.portal{background:linear-gradient(#204b76,#648eb7 74px,#e5ebf2 225px,#f3f5f
 <aside>
 <label>Arama <input type="search" id="filter" autocomplete="off"></label>
 <details open id="menu"><summary>İşlemler</summary>
-<div id="tree"><button type="button" disabled>Akademik Takvim</button>
-<button type="button" disabled>Haftalık Ders Programı</button>
-<button type="button" disabled>Sınav Programı</button>
+<div id="tree"><button type="button" id="calendar">Akademik Takvim</button>
+<button type="button" id="weekly">Haftalık Ders Programı</button>
+<button type="button" id="exams">Sınav Programı</button>
 <button type="button" id="grades">Not Görüntüleme</button>
 <button type="button" disabled>Başarı Durum Belgesi (Transkript)</button>
 <button type="button" disabled>Sunulan Dersler</button>
@@ -126,8 +147,27 @@ body.portal{background:linear-gradient(#204b76,#648eb7 74px,#e5ebf2 225px,#f3f5f
 </aside>
 <main>
 <nav aria-label="Masaüstü"><span><b>⌂</b>Ana Sayfa</span><span><b>?</b>Yardım</span><span><b>✉</b>Mesaj Kutusu (0)</span></nav>
-<div class="widgets"><section><h2>Duyurular</h2></section><section><h2>Sınav Programı</h2><p>Sınavınız yok.</p></section></div>
+<div class="widgets"><section><h2>Duyurular</h2></section><section><h2>Sınav Programı</h2><p>Mevcut sınav yok.</p></section></div>
 </main></div></div>
+<main id="calendarView" class="schedule" hidden>
+ <form class="card" id="calendarForm">
+  <div class="card-h">Listeleme kriterleri<button type="button" class="back" id="calendarBack">← Ana Sayfa</button></div>
+  <div class="criteria"><label>Yıl :<select><option>2026</option><option>2025</option><option>2024</option></select></label><label>Dönem :<select><option>Güz</option><option>Bahar</option><option>Yaz</option></select></label><label>Üst birim :<select><option></option><option>Tıp Fakültesi</option></select></label><label>Alt birim :<select><option></option><option>Tıp</option></select></label><label>Birim :<select><option></option><option>Dönem III</option></select></label><label>Program :<select><option></option><option>Tıp</option></select></label></div>
+  <footer><button type="submit">Listele</button></footer>
+ </form>
+ <section class="card"><div class="card-h">Akademik takvim</div>
+ <div class="list"><table aria-label="Akademik takvim"><thead><tr><th scope="col">Aktivite</th><th scope="col">Başlama tarihi</th><th scope="col">Bitiş tarihi</th><th scope="col">Durum</th></tr></thead>
+ <tbody aria-live="polite"><tr id="calendarEmpty" hidden><td colspan="4">Seçilen kriterlere uygun kayıt bulunamadı.</td></tr></tbody></table></div></section></main>
+<main id="weeklyView" class="schedule" hidden>
+ <form class="card" id="weeklyForm">
+  <div class="card-h">Listeleme kriterleri<button type="button" class="back" id="weeklyBack">← Ana Sayfa</button></div>
+  <div class="criteria"><label>Yıl :<select><option>2026</option><option>2025</option><option>2024</option></select></label><label>Dönem :<select><option>Güz</option><option>Bahar</option><option>Yaz</option></select></label><label>Üst birim :<select><option></option><option>Tıp Fakültesi</option></select></label><label>Alt birim :<select><option></option><option>Tıp</option></select></label><label>Birim :<select><option></option><option>Dönem III</option></select></label><label>Program :<select><option></option><option>Tıp</option></select></label></div>
+  <footer><button type="submit">Listele</button></footer>
+ </form>
+ <section class="card"><div class="card-h">Haftalık ders programı</div>
+ <div class="list"><table aria-label="Haftalık ders programı"><thead><tr><th scope="col">Gün</th><th scope="col">Saat</th><th scope="col">Ders</th><th scope="col">Öğretim üyesi</th><th scope="col">Derslik</th></tr></thead>
+ <tbody aria-live="polite"><tr id="weeklyEmpty" hidden><td colspan="5">Seçilen kriterlere uygun kayıt bulunamadı.</td></tr></tbody></table></div></section></main>
+<main id="examsView" class="schedule" hidden><section class="card"><div class="card-h">Sınav programı<button type="button" class="back" id="examsBack">← Ana Sayfa</button></div><p>Mevcut sınav yok.</p></section></main>
 <div id="result">
 <div class="card top"><div class="who"><strong>Furkan KURT</strong><span>No: 22010100412</span></div><button id="return">← Ana Sayfa</button></div>
 <div id="cards"></div>
@@ -283,15 +323,19 @@ var NO = "22010100412", PW = "2828Fk.0";
 const byId=id=>document.getElementById(id);
 const initialViewport=byId("vp").content;
 let signedIn=false;
+const schedules=["calendar","weekly","exams"];
 function show(page){
+  const planner=schedules.includes(page);
+  schedules.forEach(key=>byId(key+"View").hidden=page!==key);
+  document.body.classList.toggle("planner",planner);
   const home=page==="home", grades=page==="grades";
-  byId("login").style.display=home||grades?"none":"block";
+  byId("login").style.display=planner||home||grades?"none":"block";
   byId("home").hidden=!home;
   byId("result").style.display=grades?"block":"none";
   document.body.classList.toggle("portal",home);
   document.body.classList.toggle("desk",grades);
-  byId("vp").content=home||grades?"width=980, viewport-fit=cover":initialViewport;
-  document.title=home?"Ana Sayfa":grades?"Not Görüntüleme":"Öğrenci Girişi";
+  byId("vp").content=planner||home||grades?"width=980, viewport-fit=cover":initialViewport;
+  document.title=planner?byId(page).textContent:home?"Ana Sayfa":grades?"Not Görüntüleme":"Öğrenci Girişi";
   window.scrollTo(0,0);
 }
 function navigate(page){
@@ -307,14 +351,24 @@ function logout(){
 }
 window.addEventListener("popstate",event=>{
   const page=event.state && event.state.page;
-  if(signedIn && (page==="home"||page==="grades"))show(page);
+  if(signedIn && (page==="home"||page==="grades"||schedules.includes(page)))show(page);
   else logout();
 });
-byId("grades").onclick=()=>navigate("grades");
-byId("return").onclick=()=>{
-  if(history.state && history.state.page==="grades")history.back();
-  else show("home");
-};
+for(const key of [...schedules,"grades"]){
+  byId(key).onclick=()=>navigate(key);
+  byId(key==="grades"?"return":key+"Back").onclick=()=>{
+    if(history.state && history.state.page===key)history.back();
+    else show("home");
+  };
+}
+for(const key of ["calendar","weekly"]){
+  const form=byId(key+"Form");
+  form.onsubmit=event=>{
+    event.preventDefault();
+    byId(key+"Empty").hidden=false;
+  };
+  form.onchange=()=>byId(key+"Empty").hidden=true;
+}
 byId("exit").onclick=logout;
 byId("cards").addEventListener("click",e=>{if(e.target.closest('a[href="#"]'))e.preventDefault()});
 function filterMenu(){
