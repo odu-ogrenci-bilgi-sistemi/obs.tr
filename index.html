@@ -45,6 +45,50 @@ tbody td{vertical-align:middle}
 body.desk{font-size:15px;padding:12px 8px}
 body.desk table{min-width:0}
 body.desk .card-b{padding:30px 34px 34px}
+.ev{display:flex;gap:6px;justify-content:center}
+.box{border:1px solid var(--line);border-radius:4px;background:#fff;text-align:center;min-width:76px;overflow:hidden}
+.box .bh{padding:6px 4px;font-size:12px;line-height:1.3;font-weight:500}
+.box .bv{padding:6px 4px;border-top:1px solid var(--line);background:#fafafa}
+.badge{display:inline-block;padding:2px 6px;border-radius:4px;color:#fff;font-size:12px;font-weight:500;background:#28a745;white-space:nowrap}
+.badge.bad{background:#dc3545}
+.lnk{color:#0000ee}
+body.portal{padding:0;font-size:12px;background:#eef3fa}
+#portal{display:none;font-family:Tahoma,Verdana,Arial,sans-serif;font-size:12px;color:#222}
+#portal .ph{background:linear-gradient(#4f7fb6,#2f5f97);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;color:#fff;min-height:64px}
+#portal .brand{font-size:18px;font-weight:bold}
+#portal .brand span{font-size:11px;background:#fff;color:#2f5f97;border-radius:3px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+#portal .hr{display:flex;gap:10px;align-items:center}
+#portal select{font-size:12px;padding:2px}
+#portal button{width:auto;padding:3px 12px;font-size:12px;background:#fff;color:#2f5f97;border:1px solid #fff}
+#portal .pb{display:flex;margin:8px;background:#fff;border:1px solid #c9d3e0;min-height:620px}
+#portal .side{width:250px;flex:none;background:#fdfde8;border-right:1px solid #e4e4c4;padding:10px}
+#portal input{width:130px;padding:2px 4px;margin:0 4px;font-size:12px;border:1px solid #bbb;border-radius:0}
+#portal .drop{margin-top:10px;border:1px solid #bbb;background:#fff;padding:3px 6px;display:flex;justify-content:space-between}
+#menu{list-style:none;margin:10px 0 0;padding:0}
+#menu li{position:relative;padding:4px 4px 4px 24px;cursor:pointer;line-height:1.25}
+#menu li::before{content:"";position:absolute;left:4px;top:5px;width:13px;height:11px;border:1px solid #5b8fc7;background:#dbe8f6}
+#menu li:hover{background:#eef3fb}
+#menu li.on{font-weight:bold;background:#e3edf9}
+#portal .main{flex:1;min-width:0;padding:8px 10px;background:#fff}
+#portal h2{font-size:15px;font-weight:normal;margin:0 0 8px;padding:6px;background:#f1f1f1}
+#tabs{display:flex;gap:3px;flex-wrap:wrap;padding:6px 6px 0;background:linear-gradient(#86b4de,#5b92c6);border-radius:3px}
+.tab{display:flex;gap:6px;align-items:center;padding:5px 12px;cursor:pointer;background:#e6f0fa;border:1px solid #9fbddb;border-bottom:none;border-radius:4px 4px 0 0}
+.tab.on{background:#fff;font-weight:bold}
+.tab .x{color:#b00;font-size:14px;line-height:1}
+.pane{display:none;padding:10px 0}
+.pane.on{display:block}
+.cols{display:flex;gap:8px}
+.cols>div{flex:1}
+.pt{background:#eef3fa;border:1px solid #d5dfec;padding:5px 8px;font-weight:bold}
+.pt+div{padding:8px;min-height:240px;border-bottom:1px solid #e4e9f0}
+#portal .card{max-width:none;margin:0 0 10px}
+#portal .card-b{padding:12px}
+#portal .card-h{padding:8px 12px;font-size:13px}
+#portal table{font-size:11.5px}
+#portal th,#portal td{padding:5px 6px}
+#portal .box{min-width:56px}
+#portal .box .bh{font-size:10px}
+#portal .card.top{padding:10px 14px}
 #result{display:none}
 @media (prefers-reduced-motion:no-preference){ button{transition:background .15s} }
 @media (max-width:600px){ .card-b{padding:20px 14px} #login .card-b{padding:22px 18px 26px} }
@@ -64,9 +108,41 @@ body.desk .card-b{padding:30px 34px 34px}
   </div>
 </div>
 
+<div id="portal">
+  <div class="ph">
+    <div class="brand">Öğrenci Bilgi Sistemi <span>DEMO</span></div>
+    <div class="hr"><span>Furkan KURT</span><select aria-label="Dil"><option>Türkçe (Türkiye)</option></select><button id="out" type="button">Çıkış</button></div>
+  </div>
+  <div class="pb">
+    <div class="side">
+      <div>Arama: <input id="q" type="text" aria-label="Menüde ara"></div>
+      <div class="drop"><span>Öğrenci Web (Öğrenci)</span><span>▾</span></div>
+      <ul id="menu"></ul>
+    </div>
+    <div class="main">
+      <h2>Öğrenci Web (Öğrenci)</h2>
+      <div id="tabs">
+        <div class="tab on" data-id="home">⌂ Ana Sayfa</div>
+        <div class="tab" data-id="help">Yardım</div>
+        <div class="tab" data-id="msg">Mesaj Kutusu (0)</div>
+      </div>
+      <div id="panes">
+        <div class="pane on" data-id="home">
+          <div class="cols">
+            <div><div class="pt">Duyurular</div><div></div></div>
+            <div><div class="pt">Sınav Programı Widget</div><div>Sınavınız Yok</div></div>
+          </div>
+        </div>
+        <div class="pane" data-id="help">Yardım içeriği bu demoda yok.</div>
+        <div class="pane" data-id="msg">Mesaj kutunuz boş.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="result">
 <div class="card top"><div class="who"><strong>Furkan KURT</strong><span>No: 22010100412</span></div></div>
-<div class="card">
+<div class="card" id="c2026">
   <div class="card-h">2026</div>
   <div class="card-b">
     <div class="wrap">
@@ -89,39 +165,152 @@ var DATA = [
   ["SINIF 3","Dr. Öğr. Üyesi HATİCE HANCI KARA","1",""],
   ["SINIF 3/DÖNEM III KURULLAR (%60)","","1",""],
   ["SINIF 3/DÖNEM III KURULLAR (%60)/ENDOKRİN SİSTEM- ÜROGENİTAL SİSTEM","","1",""],
-  ["SINIF 3/DÖNEM III KURULLAR (%60)/ENFEKSİYON HASTALIKLARI, SOLUNUM VE DOLAŞIM SİSTEM","","1","55,00"],
+  ["SINIF 3/DÖNEM III KURULLAR (%60)/ENFEKSİYON HASTALIKLARI, SOLUNUM VE DOLAŞIM SİSTEM","","1","14,00"],
   ["SINIF 3/DÖNEM III KURULLAR (%60)/GASTROİNTESTİNAL SİSTEM","","1",""],
   ["SINIF 3/DÖNEM III KURULLAR (%60)/HALK SAĞLIĞI","","1",""],
   ["SINIF 3/DÖNEM III KURULLAR (%60)/NEOPLAZİ VE HEMATOPOETİK SİSTEM HASTALIKLARI","","1","53,00"],
   ["SINIF 3/DÖNEM III KURULLAR (%60)/NÖROLOJİK BİLİMLER VE İSKELET – KAS SİSTEMİ","","1",""],
   ["SINIF 3/YILSONU SINAVI (%40)/FİNAL","","1",""]
 ];
-var tb = document.getElementById("rows");
-DATA.forEach(function(r,i){
-  var tr = document.createElement("tr");
-  var cells = [String(i+1), r[0], r[1], r[2], r[3], "", "", "", ""];
-  cells.forEach(function(t,j){
-    var td = document.createElement("td");
-    if(j===5||j===8) td.className="c";
-    td.textContent = t;
-    tr.appendChild(td);
+function fill(tbody, rows){
+  rows.forEach(function(r,i){
+    var tr = document.createElement("tr");
+    [String(i+1), r[0], r[1], r[2], r[3], "", "", r[4]||"", ""].forEach(function(t,j){
+      var td = document.createElement("td");
+      if(j===5||j===8) td.className="c";
+      td.textContent = t;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
   });
-  tb.appendChild(tr);
+}
+fill(document.getElementById("rows"), DATA);
+
+var P = "SINIF 3/DÖNEM III KURULLAR (%60)/", H = "Dr. Öğr. Üyesi HATİCE HANCI KARA";
+var NAMES = ["SINIF 3", "SINIF 3/DÖNEM III KURULLAR (%60)", P+"ENDOKRİN SİSTEM- ÜROGENİTAL SİSTEM", P+"ENFEKSİYON HASTALIKLARI, SOLUNUM VE DOLAŞIM SİSTEM", P+"GASTROİNTESTİNAL SİSTEM", P+"HALK SAĞLIĞI", P+"NEOPLAZİ VE HEMATOPOETİK SİSTEM HASTALIKLARI", P+"NÖROLOJİK BİLİMLER VE İSKELET – KAS SİSTEMİ", "SINIF 3/YILSONU SINAVI (%40)/BÜTÜNLEME", "SINIF 3/YILSONU SINAVI (%40)/FİNAL"];
+var OLD = {
+  "2025": [["55,00","SINIF 3 Barajından KALDI!"],["56,00"],["23,00"],["88,00"],["86,00"],["-1,00"],["59,00"],["78,00"],["53,00","Başarılı"],["50,00","Başarılı"]],
+  "2024": [["18,00","YILSONU SINAVI Barajından KALDI!"],["30,00"],["60,00"],["0,30"],["26,00"],["0,00"],["33,00"],["58,00"],["0,00","Başarısız"],["0,00","Başarısız"]]
+};
+var last = document.getElementById("c2026");
+["2025","2024"].forEach(function(y){
+  var c = last.cloneNode(true);
+  c.removeAttribute("id");
+  c.querySelector(".card-h").textContent = y;
+  var body = c.querySelector("tbody");
+  body.removeAttribute("id");
+  body.innerHTML = "";
+  fill(body, OLD[y].map(function(v,i){ return [NAMES[i], i===0 ? H : "", "1", v[0], v[1]||""]; }));
+  last.parentNode.insertBefore(c, last.nextSibling);
+  last = c;
 });
+
+var HEAD = '<thead><tr><th>#</th><th>Ders kodu</th><th>Ders adı</th><th>Dal</th><th>Öğretim üyesi</th><th>Devam durumu</th><th class="c">Yıl içi etkinlikler</th><th class="c">YİD (yarıyıl/yıl içi değerlendirmesi)</th><th class="c">Yıl sonu etkinlikler (yarıyıl/yıl sonu sınav notu)</th><th class="c">BN (Başarı notu)</th><th>Büt.</th><th class="c">HBN (harfli başarı notu)</th></tr></thead>';
+function box(l, v){ return '<div class="box"><div class="bh">'+l+'</div><div class="bv">'+v+'</div></div>'; }
+var A1 = 'Ara Sınav1<br>(%20,00)<br>(Tarih Girilmemiş)', A2 = 'Ara Sınav2<br>(%20,00)<br>(Tarih Girilmemiş)';
+function courseCard(title, list){
+  var card = document.createElement("div");
+  card.className = "card";
+  var rows = list.map(function(r,i){
+    return '<tr><td>'+(i+1)+'</td><td>'+r.code+'</td><td>'+r.name+'</td><td>'+r.dal+'</td><td>'+(r.hoca||"")+'</td><td>'+r.dev+'</td>'
+      + '<td><div class="ev">'+box(A1,r.a1)+box(A2,r.a2)+'</div></td><td class="c">'+r.yid+'</td><td class="c">'+box('YSSN<br>(%60,00)',r.yssn)+'</td><td class="c">'+r.bn+'</td><td></td>'
+      + '<td class="c"><span class="badge'+(r.ok?'':' bad')+'">'+r.hbn+'</span></td></tr>';
+  }).join("");
+  card.innerHTML = '<div class="card-h">'+title+'</div><div class="card-b"><div class="wrap"><table>'+HEAD+'<tbody>'+rows+'</tbody></table></div></div>';
+  last.parentNode.insertBefore(card, last.nextSibling);
+  last = card;
+}
+function mu(code, name){ return {code:code, name:name, dal:"Anadal", dev:"Devamlı", a1:"0", a2:"0", yid:"0,00", yssn:"0", bn:"0", hbn:"G - Başarılı", ok:true}; }
+courseCard("2025 - 2026 Güz", [{code:"SEC212202411.1", name:'<span class="lnk">NOBEL TIP ÖDÜLLERİ</span><br><i>-SECTIP201 - SEÇMELİ_2</i>', dal:"Anadal", hoca:"Doç. Dr. MÜCAHİT SEÇME", dev:"Devamlı", a1:"90", a2:"100", yid:"95,00", yssn:"95", bn:"95", hbn:"G - Başarılı", ok:true}]);
+courseCard("2024 - 2025 Güz", [{code:"SEC210202011.1", name:'NÖROFİZYOLOJİK ÖĞRENME II<br><i>-SECTIP201 - SEÇMELİ_2</i>', dal:"Anadal", hoca:"Dr. Öğr. Üyesi GÖKCE YÜCE ONUR", dev:"Devamlı", a1:"Girmedi", a2:"0", yid:"0,00", yssn:"Girmedi", bn:"0", hbn:"F2 - Başarısız", ok:false}]);
+var m1 = mu("SEC104201911.0", 'SPOR<br><i>-SECTIP101 - SEÇMELİ_1</i>');
+courseCard("2024 - 2025 Muafiyet", [m1, mu("YÖKA202211.0", "ATATÜRK İLKELERİ VE İNKILAP TARİHİ"), mu("YÖKT202211.0", "TÜRK DİLİ"), mu("YÖKY202211.0", "YABANCI DİL")]);
 
 var NO = "22010100412", PW = "2828Fk.0";
 function tryLogin(){
   var ok = document.getElementById("no").value.trim()===NO && document.getElementById("pw").value===PW;
   if(ok){
     document.getElementById("login").style.display="none";
-    document.getElementById("result").style.display="block";
-    document.body.classList.add("desk");
-    document.getElementById("vp").setAttribute("content","width=980, viewport-fit=cover");
+    document.getElementById("portal").style.display="block";
+    document.body.classList.add("desk","portal");
+    document.getElementById("vp").setAttribute("content","width=1100, viewport-fit=cover");
     window.scrollTo(0,0);
   } else {
     document.getElementById("err").style.display="block";
   }
 }
+// ---- Menü ve sekme mekanizması ----
+var MENU = ['Akademik Takvim','Haftalık Ders Programı','Sınav Programı','Not Görüntüleme','Başarı Durum Belgesi (Transkript)','Sunulan Dersler','Kayıt Yenileme (Ders Seçme) İşlemleri','Öğrenci Devam Durumu','Ek Gelişim Karnesi İşlemleri','Müfredat','Öğrenci Belge Başvuru','Bilgilerim'];
+var menuEl = document.getElementById('menu'), tabsEl = document.getElementById('tabs'), panesEl = document.getElementById('panes');
+MENU.forEach(function(name, i){
+  var li = document.createElement('li');
+  li.textContent = name;
+  li.dataset.i = i;
+  menuEl.appendChild(li);
+});
+
+// Bir sekmeyi görünür yapar: id'si eşleşen sekme ve paneye 'on' sınıfı verilir, diğerlerinden alınır.
+function showTab(id){
+  [].forEach.call(tabsEl.children, function(t){ t.classList.toggle('on', t.dataset.id === id); });
+  [].forEach.call(panesEl.children, function(p){ p.classList.toggle('on', p.dataset.id === id); });
+  [].forEach.call(menuEl.children, function(li){ li.classList.toggle('on', 'm' + li.dataset.i === id); });
+}
+
+function closeTab(id){
+  var pane = panesEl.querySelector('[data-id="' + id + '"]');
+  var res = document.getElementById('result');
+  if(pane.contains(res)){ res.style.display = 'none'; document.body.appendChild(res); } // tabloları silmemek için dışarı al
+  pane.remove();
+  tabsEl.querySelector('[data-id="' + id + '"]').remove();
+  showTab('home');
+}
+
+// Menüden bir öğeye tıklanınca: sekme yoksa oluştur, sonra göster.
+function openMenu(i){
+  var id = 'm' + i, name = MENU[i];
+  if(!tabsEl.querySelector('[data-id="' + id + '"]')){
+    var tab = document.createElement('div');
+    tab.className = 'tab';
+    tab.dataset.id = id;
+    tab.innerHTML = '<span></span><b class="x" title="Kapat">×</b>';
+    tab.firstChild.textContent = name;
+    tabsEl.appendChild(tab);
+    var pane = document.createElement('div');
+    pane.className = 'pane';
+    pane.dataset.id = id;
+    if(name === 'Not Görüntüleme'){
+      var res = document.getElementById('result');
+      pane.appendChild(res);          // not tabloları bu panenin içine taşınır
+      res.style.display = 'block';
+    } else {
+      pane.textContent = name + ' sayfası bu demoda yok.';
+    }
+    panesEl.appendChild(pane);
+  }
+  showTab(id);
+}
+
+menuEl.addEventListener('click', function(e){ var li = e.target.closest('li'); if(li) openMenu(+li.dataset.i); });
+tabsEl.addEventListener('click', function(e){
+  var t = e.target.closest('.tab');
+  if(!t) return;
+  if(e.target.classList.contains('x')) closeTab(t.dataset.id); else showTab(t.dataset.id);
+});
+document.getElementById('q').addEventListener('input', function(e){
+  var v = e.target.value.toLowerCase();
+  [].forEach.call(menuEl.children, function(li){ li.style.display = li.textContent.toLowerCase().indexOf(v) > -1 ? '' : 'none'; });
+});
+document.getElementById('out').addEventListener('click', function(){
+  [].slice.call(tabsEl.querySelectorAll('.tab')).forEach(function(t){ if(/^m\d+$/.test(t.dataset.id)) closeTab(t.dataset.id); });
+  document.getElementById('portal').style.display = 'none';
+  document.getElementById('login').style.display = 'block';
+  document.body.classList.remove('desk','portal');
+  document.getElementById('vp').setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');
+  document.getElementById('no').value = ''; document.getElementById('pw').value = '';
+  document.getElementById('err').style.display = 'none';
+  window.scrollTo(0,0);
+});
+
 document.getElementById("go").addEventListener("click", tryLogin);
 ["no","pw"].forEach(function(id){
   document.getElementById(id).addEventListener("keydown", function(e){ if(e.key==="Enter") tryLogin(); });
