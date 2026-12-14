@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Öğrenci Girişi</title>
+<meta name="claude:search" content="Öğrenci numarası ve şifre ile giriş yapılan, ardından 2026, 2025, 2024 dönem notlarını ve seçmeli/muafiyet ders tablolarını gösteren bir demo sayfa. Mavi başlıklı, Bootstrap tarzı bir öğrenci bilgi sistemi görünümündedir.">
+<meta id="vp" name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#8fd6ee; --bg2:#5b9ad6; --panel:#f8f9fa; --blue:#007bff; --text:#212529;
+  --line:#dee2e6; --stripe:#e9e9ea; --head:#ffffff; --input:#ffffff;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13px;line-height:1.45;color:var(--text);
+  background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed;padding:20px 12px}
+.card{max-width:1100px;margin:0 auto;background:var(--panel);border:2px solid var(--blue);border-radius:6px;overflow:hidden}
+.card-h{background:var(--blue);color:#fff;padding:14px 14px;font-size:14px}
+.card-b{padding:24px 28px 28px}
+#login{max-width:340px}
+#login .card-b{padding:28px 28px 32px}
+label{display:block;margin:0 0 6px;font-weight:500}
+input{width:100%;padding:8px 12px;font:inherit;color:var(--text);background:var(--input);border:1px solid #ced4da;border-radius:4px;margin-bottom:16px}
+input:focus{outline:none;border-color:#80bdff;box-shadow:0 0 0 3px rgba(0,123,255,.25)}
+button{width:100%;padding:9px 12px;font:inherit;color:#fff;background:var(--blue);border:1px solid var(--blue);border-radius:4px;cursor:pointer}
+button:hover{background:#0069d9}
+button:focus-visible{outline:3px solid rgba(0,123,255,.4);outline-offset:2px}
+#err{display:none;margin-bottom:16px;padding:10px 12px;border-radius:4px;color:#721c24;background:#f8d7da;border:1px solid #f5c6cb;font-size:15px}
+.wrap{overflow-x:auto}
+.who{margin:0 0 24px}
+.who strong{display:block;font-size:17px;font-weight:500}
+.who span{display:block;margin-top:2px}
+.card.top{background:var(--blue);color:#fff;padding:16px 18px}
+.card.top .who{margin:0}
+#result .card+.card{margin-top:14px}
+table{width:100%;min-width:720px;border-collapse:collapse;color:var(--text)}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border:1px solid var(--line)}
+thead th{background:var(--head);vertical-align:middle;font-weight:500;border-bottom:2px solid var(--line)}
+th.c,td.c{text-align:center;vertical-align:middle}
+tbody tr:nth-of-type(odd){background:var(--stripe)}
+tbody td{vertical-align:middle}
+/* ders tabloları */
+table.mini{width:auto;min-width:0;margin:0 auto;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:4px}
+table.mini td{border:0;border-right:1px solid var(--line);padding:6px 8px;text-align:center;background:#fff;font-size:.93em}
+table.mini td:last-child{border-right:0}
+table.mini tr+tr td{border-top:1px solid var(--line);font-weight:400}
+table.mini tr:first-child td{font-weight:500}
+.dn a{color:var(--blue);text-decoration:none}
+.dn i{display:block}
+.badge{display:inline-block;padding:2px 6px;border-radius:4px;color:#fff;font-weight:500;font-size:.9em;white-space:nowrap}
+.badge.ok{background:#28a745}
+.badge.no{background:#dc3545}
+body.desk{font-size:15px;padding:12px 8px}
+body.desk table{min-width:0}
+body.desk .card-b{padding:30px 34px 34px}
+#result{display:none}
+@media (prefers-reduced-motion:no-preference){ button{transition:background .15s} }
+@media (max-width:600px){ .card-b{padding:20px 14px} #login .card-b{padding:22px 18px 26px} }
+
+body.portal{background:linear-gradient(#204b76,#648eb7 74px,#e5ebf2 225px,#f3f5f8);padding:14px}
+#home{font:12px/1.4 Tahoma,Arial,sans-serif;color:#364753;min-height:calc(100vh - 28px)}
+#home button,#return{font:inherit;width:auto}
+#home header{display:flex;justify-content:flex-end;align-items:center;height:48px;gap:14px;color:white;padding:0 10px;border-top:1px solid #acc4db;background:linear-gradient(#537da6,#335e88)}
+#home header button,#home details summary{border:1px solid #a9bac7;border-radius:2px;color:#354858;background:linear-gradient(white,#eaf1f5);padding:3px 10px;cursor:pointer}
+#home header button:hover,#home summary:hover{background:#fff8d7}
+.shell{display:grid;grid-template-columns:228px 1fr;min-height:calc(100vh - 76px);border:1px solid #abbaca;background:#f0f4f8;padding:12px;box-shadow:inset 0 2px white;border-radius:3px}
+.shell aside{background:#fcfced;border-right:2px ridge #e5e7ca;padding:12px 10px}
+.shell label{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+#filter{min-width:0;margin:0;border-radius:2px;padding:3px 6px;font:inherit}
+#home summary{list-style:none}
+#home summary:after{content:'▸';float:right}
+#home details[open] summary:after{content:'▾'}
+#tree{padding:4px 0 3px 6px;border-left:1px dotted #b4c2ca;margin-left:6px}
+#tree button{display:flex;align-items:flex-start;text-align:left;width:100%;gap:6px;border:1px solid transparent;background:transparent;color:#434b51;padding:4px 3px;border-radius:2px}
+#tree button[hidden]{display:none}
+#tree button:before,.widgets h2:before{content:'';flex:none;width:13px;height:12px;margin-top:1px;border:1px solid #7da2b8;border-top:3px solid #6a9aba;border-radius:2px;background:repeating-linear-gradient(90deg,transparent 0 4px,#a6bfca 4px 5px),repeating-linear-gradient(#fff 0 3px,#aac2cb 3px 4px)}
+#tree button:disabled{cursor:default;opacity:1}
+#tree #grades{color:#164b74;background:#e3f1fc;border-color:#adcde3}
+#tree #grades:hover{background:#ffeeb9;border-color:#e9be66}
+.shell main{min-width:0;padding:6px;background:white}
+.shell nav{display:flex;align-items:end;gap:3px;padding:5px 5px 0;background:linear-gradient(#97c8e6,#599aca);border-radius:4px 4px 0 0}
+.shell nav span{background:linear-gradient(#fff,#e2eef6);padding:5px 12px;border:1px solid #7498ae;border-bottom:none;border-radius:4px 4px 0 0}
+.shell nav span:first-child{background:white;box-shadow:inset 0 2px #e7ab51;font-weight:bold}
+.shell nav b{color:#ad6e22;margin-right:6px;font-size:14px}
+.widgets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 4px}
+.widgets section{height:255px;border-bottom:1px solid #e1e8ed}
+.widgets h2{display:flex;gap:7px;font-size:12px;background:linear-gradient(#fafcfd,#dfebf4);border:1px solid #dfe9f0;border-radius:4px 4px 0 0;padding:5px 8px;margin:0;font-weight:500}
+.widgets p{margin:0;padding:4px;border-bottom:1px solid #dbe2e7}
+#result .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#return{border:1px solid white;background:transparent;padding:7px 14px}
+#return:hover{background:#0664c6}
+</style>
+</head>
+<body>
+
+<div class="card" id="login">
+  <div class="card-h">Öğrenci Girişi</div>
+  <div class="card-b">
+    <div id="err" role="alert">No veya şifre hatalı. Tekrar dene.</div>
+    <label for="no">No</label>
+    <input id="no" type="text" inputmode="numeric" autocomplete="username">
+    <label for="pw">Şifre</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button id="go" type="button">Giriş yap</button>
+  </div>
+</div>
+
+<div id="home" hidden>
+<header><span>Türkçe (Türkiye)</span><button id="exit">Çıkış</button></header>
+<div class="shell">
+<aside>
+<label>Arama <input type="search" id="filter" autocomplete="off"></label>
+<details open id="menu"><summary>İşlemler</summary>
+<div id="tree"><button type="button" disabled>Akademik Takvim</button>
+<button type="button" disabled>Haftalık Ders Programı</button>
+<button type="button" disabled>Sınav Programı</button>
+<button type="button" id="grades">Not Görüntüleme</button>
+<button type="button" disabled>Başarı Durum Belgesi (Transkript)</button>
+<button type="button" disabled>Sunulan Dersler</button>
+<button type="button" disabled>Kayıt Yenileme (Ders Seçme) İşlemleri</button>
+<button type="button" disabled>Öğrenci Devam Durumu</button></div>
+<div hidden id="empty">Sonuç bulunamadı.</div></details>
+</aside>
+<main>
+<nav aria-label="Masaüstü"><span><b>⌂</b>Ana Sayfa</span><span><b>?</b>Yardım</span><span><b>✉</b>Mesaj Kutusu (0)</span></nav>
+<div class="widgets"><section><h2>Duyurular</h2></section><section><h2>Sınav Programı</h2><p>Sınavınız yok.</p></section></div>
+</main></div></div>
+<div id="result">
+<div class="card top"><div class="who"><strong>Furkan KURT</strong><span>No: 22010100412</span></div><button id="return">← Ana Sayfa</button></div>
+<div id="cards"></div>
+</div>
+
+<script>
+var HOCA = "Dr. Öğr. Üyesi HATİCE HANCI KARA";
+var K = "SINIF 3/DÖNEM III KURULLAR (%60)";
+
+/* Yıllık tablolar: [etkinlik, öğretim üyesi, hakedişi, notu, durumu] */
+var YEARS = [
+  {title:"2026", rows:[
+    ["SINIF 3",HOCA,"1","",""],
+    [K,"","1","",""],
+    [K+"/ENDOKRİN SİSTEM- ÜROGENİTAL SİSTEM","","1","",""],
+    [K+"/ENFEKSİYON HASTALIKLARI, SOLUNUM VE DOLAŞIM SİSTEM","","1","55,00",""],
+    [K+"/GASTROİNTESTİNAL SİSTEM","","1","",""],
+    [K+"/HALK SAĞLIĞI","","1","",""],
+    [K+"/NEOPLAZİ VE HEMATOPOETİK SİSTEM HASTALIKLARI","","1","53,00",""],
+    [K+"/NÖROLOJİK BİLİMLER VE İSKELET – KAS SİSTEMİ","","1","",""],
+    ["SINIF 3/YILSONU SINAVI (%40)/FİNAL","","1","",""]
+  ]},
+  {title:"2025", rows:[
+    ["SINIF 3",HOCA,"1","55,00","SINIF 3 Barajından KALDI!"],
+    [K,"","1","56,00",""],
+    [K+"/ENDOKRİN SİSTEM- ÜROGENİTAL SİSTEM","","1","23,00",""],
+    [K+"/ENFEKSİYON HASTALIKLARI, SOLUNUM VE DOLAŞIM SİSTEM","","1","88,00",""],
+    [K+"/GASTROİNTESTİNAL SİSTEM","","1","86,00",""],
+    [K+"/HALK SAĞLIĞI","","1","-1,00",""],
+    [K+"/NEOPLAZİ VE HEMATOPOETİK SİSTEM HASTALIKLARI","","1","59,00",""],
+    [K+"/NÖROLOJİK BİLİMLER VE İSKELET – KAS SİSTEMİ","","1","78,00",""],
+    ["SINIF 3/YILSONU SINAVI (%40)/BÜTÜNLEME","","1","53,00","Başarılı"],
+    ["SINIF 3/YILSONU SINAVI (%40)/FİNAL","","1","50,00","Başarılı"]
+  ]},
+  {title:"2024", rows:[
+    ["SINIF 3",HOCA,"1","18,00","YILSONU SINAVI Barajından KALDI!"],
+    [K,"","1","30,00",""],
+    [K+"/ENDOKRİN SİSTEM- ÜROGENİTAL SİSTEM","","1","60,00",""],
+    [K+"/ENFEKSİYON HASTALIKLARI, SOLUNUM VE DOLAŞIM SİSTEM","","1","0,30",""],
+    [K+"/GASTROİNTESTİNAL SİSTEM","","1","26,00",""],
+    [K+"/HALK SAĞLIĞI","","1","0,00",""],
+    [K+"/NEOPLAZİ VE HEMATOPOETİK SİSTEM HASTALIKLARI","","1","33,00",""],
+    [K+"/NÖROLOJİK BİLİMLER VE İSKELET – KAS SİSTEMİ","","1","58,00",""],
+    ["SINIF 3/YILSONU SINAVI (%40)/BÜTÜNLEME","","1","0,00","Başarısız"],
+    ["SINIF 3/YILSONU SINAVI (%40)/FİNAL","","1","0,00","Başarısız"]
+  ]}
+];
+
+/* Ders tabloları */
+var SEC2 = "-SECTIP201 - SEÇMELİ_2";
+var COURSES = [
+  {title:"2025 - 2026 Güz", rows:[
+    {kod:"SEC212202411.1", ad:"NOBEL TIP ÖDÜLLERİ", link:true, alt:SEC2, dal:"Anadal", hoca:"Doç. Dr. MÜCAHİT SEÇME", devam:"Devamlı",
+     as1:"90", as2:"100", yid:"95,00", yssn:"95", bn:"95", but:"", hbn:"G - Başarılı", ok:true}
+  ]},
+  {title:"2024 - 2025 Güz", rows:[
+    {kod:"SEC210202011.1", ad:"NÖROFİZYOLOJİK ÖĞRENME II", alt:SEC2, dal:"Anadal", hoca:"Dr. Öğr. Üyesi GÖKCE YÜCE ONUR", devam:"Devamlı",
+     as1:"Girmedi", as2:"0", yid:"0,00", yssn:"Girmedi", bn:"0", but:"", hbn:"F2 - Başarısız", ok:false}
+  ]},
+  {title:"2024 - 2025 Muafiyet", rows:[
+    {kod:"SEC104201911.0", ad:"SPOR", alt:"-SECTIP101 - SEÇMELİ_1"},
+    {kod:"YÖKA202211.0", ad:"ATATÜRK İLKELERİ VE İNKILAP TARİHİ"},
+    {kod:"YÖKT202211.0", ad:"TÜRK DİLİ"},
+    {kod:"YÖKY202211.0", ad:"YABANCI DİL"}
+  ].map(function(r){
+    return Object.assign({dal:"Anadal", hoca:"", devam:"Devamlı", as1:"0", as2:"0", yid:"0,00", yssn:"0", bn:"0", but:"", hbn:"G - Başarılı", ok:true}, r);
+  })}
+];
+
+var host = document.getElementById("cards");
+function el(tag, cls, text){
+  var e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(text!=null) e.textContent = text;
+  return e;
+}
+function cardShell(title, table){
+  var card = el("div","card"), b = el("div","card-b"), w = el("div","wrap");
+  card.appendChild(el("div","card-h",title));
+  w.appendChild(table); b.appendChild(w); card.appendChild(b);
+  host.appendChild(card);
+}
+function headRow(table, heads, centered){
+  var thead = el("thead"), tr = el("tr");
+  heads.forEach(function(h,j){ tr.appendChild(el("th", centered.indexOf(j)>-1?"c":"", h)); });
+  thead.appendChild(tr); table.appendChild(thead);
+}
+
+/* Yıllık tablolar */
+YEARS.forEach(function(y){
+  var t = el("table"), C = [0,3,4,5,6,7,8];
+  headRow(t, ["#","Etkinlik","Öğretim üyesi","Hakedişi","Notu","Mazeret notu","Büt.","Durumu","Devam durumu"], C);
+  var tb = el("tbody");
+  y.rows.forEach(function(r,i){
+    var tr = el("tr");
+    [String(i+1), r[0], r[1], r[2], r[3], "", "", r[4], ""].forEach(function(v,j){
+      tr.appendChild(el("td", C.indexOf(j)>-1?"c":"", v));
+    });
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+  cardShell(y.title, t);
+});
+
+/* Ders tabloları */
+function mini(heads, vals){
+  var m = el("table","mini"), r1 = el("tr"), r2 = el("tr");
+  heads.forEach(function(h){
+    var td = el("td");
+    h.forEach(function(line,k){ if(k) td.appendChild(document.createElement("br")); td.appendChild(document.createTextNode(line)); });
+    r1.appendChild(td);
+  });
+  vals.forEach(function(v){ r2.appendChild(el("td","",v)); });
+  m.appendChild(r1); m.appendChild(r2);
+  return m;
+}
+COURSES.forEach(function(c){
+  var t = el("table");
+  headRow(t, ["#","Ders kodu","Ders adı","Dal","Öğretim üyesi","Devam durumu","Yıl içi etkinlikler",
+    "YİD (yarıyıl/yıl içi değerlendirmesi)","Yıl sonu etkinlikler (yarıyıl/yıl sonu sınav notu)","BN (Başarı notu)","Büt.","HBN (harfli başarı notu)"],
+    [6,8,9,11]);
+  var tb = el("tbody");
+  c.rows.forEach(function(r,i){
+    var tr = el("tr");
+    tr.appendChild(el("td","",String(i+1)));
+    tr.appendChild(el("td","",r.kod));
+    var dn = el("td","dn");
+    if(r.link){ var a = el("a","",r.ad); a.href = "#"; dn.appendChild(a); } else dn.appendChild(document.createTextNode(r.ad));
+    if(r.alt) dn.appendChild(el("i","",r.alt));
+    tr.appendChild(dn);
+    tr.appendChild(el("td","",r.dal));
+    tr.appendChild(el("td","",r.hoca));
+    tr.appendChild(el("td","",r.devam));
+    var yi = el("td","c");
+    yi.appendChild(mini([["Ara Sınav1","(%20,00)","(Tarih","Girilmemiş)"],["Ara Sınav2","(%20,00)","(Tarih","Girilmemiş)"]],[r.as1,r.as2]));
+    tr.appendChild(yi);
+    tr.appendChild(el("td","",r.yid));
+    var ys = el("td","c");
+    ys.appendChild(mini([["YSSN","(%60,00)"]],[r.yssn]));
+    tr.appendChild(ys);
+    tr.appendChild(el("td","c",r.bn));
+    tr.appendChild(el("td","",r.but));
+    var h = el("td","c");
+    h.appendChild(el("span","badge "+(r.ok?"ok":"no"),r.hbn));
+    tr.appendChild(h);
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+  cardShell(c.title, t);
+});
+
+var NO = "22010100412", PW = "2828Fk.0";
+const byId=id=>document.getElementById(id);
+const initialViewport=byId("vp").content;
+let signedIn=false;
+function show(page){
+  const home=page==="home", grades=page==="grades";
+  byId("login").style.display=home||grades?"none":"block";
+  byId("home").hidden=!home;
+  byId("result").style.display=grades?"block":"none";
+  document.body.classList.toggle("portal",home);
+  document.body.classList.toggle("desk",grades);
+  byId("vp").content=home||grades?"width=980, viewport-fit=cover":initialViewport;
+  document.title=home?"Ana Sayfa":grades?"Not Görüntüleme":"Öğrenci Girişi";
+  window.scrollTo(0,0);
+}
+function navigate(page){
+  if(!signedIn)return;
+  try{ history.pushState({page},""); }catch(e){}
+  show(page);
+}
+function logout(){
+  signedIn=false;
+  byId("no").value="";
+  byId("pw").value="";
+  show("login");
+}
+window.addEventListener("popstate",event=>{
+  const page=event.state && event.state.page;
+  if(signedIn && (page==="home"||page==="grades"))show(page);
+  else logout();
+});
+byId("grades").onclick=()=>navigate("grades");
+byId("return").onclick=()=>{
+  if(history.state && history.state.page==="grades")history.back();
+  else show("home");
+};
+byId("exit").onclick=logout;
+byId("cards").addEventListener("click",e=>{if(e.target.closest('a[href="#"]'))e.preventDefault()});
+function filterMenu(){
+  const query=byId("filter").value.trim().toLocaleLowerCase("tr");
+  byId("menu").open=true;
+  let count=0;
+  for(const item of byId("tree").children){
+    item.hidden=!item.textContent.toLocaleLowerCase("tr").includes(query);
+    if(!item.hidden)count++;
+  }
+  byId("empty").hidden=count>0;
+}
+byId("filter").oninput=filterMenu;
+function tryLogin(){
+  var ok = document.getElementById("no").value.trim()===NO && document.getElementById("pw").value===PW;
+  if(ok){
+    signedIn=true;
+    byId("pw").value="";
+    byId("err").style.display="none";
+    byId("filter").value="";
+    filterMenu();
+    navigate("home");
+  } else {
+    document.getElementById("err").style.display="block";
+  }
+}
+document.getElementById("go").addEventListener("click", tryLogin);
+["no","pw"].forEach(function(id){
+  document.getElementById(id).addEventListener("keydown", function(e){ if(e.key==="Enter") tryLogin(); });
+});
+</script>
+</body>
+</html>
